@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 90%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: #007bff;
+            color: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background:#ADD8E6;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 6px 12px;
+            margin: 0 4px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        a[href*="update"] {
+            background: #ffc107;
+            color: #000;
+        }
+
+        a[href*="update"]:hover {
+            background: #e0a800;
+        }
+
+        a[href*="delete"] {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        a[href*="delete"]:hover {
+            background: #c82333;
+        }
+
+        /* Style for index button */
+        .index-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            text-align: center;
+            background: #28a745;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .index-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>IDs</th>
+                <th>Title</th>
+                <th>Authors</th>
+                <th>Publication Year</th>
+                <th>ISBN</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.id}"></td>
+                <td th:text="${book.title}"></td>
+                <td th:text="${book.author}"></td>
+                <td th:text="${book.publicationYear}"></td>
+                <td th:text="${book.isbn}"></td>
+                <td>
+                    <a th:href="@{/update/{id}(id=${book.id})}">Edit</a>
+                    <a th:href="@{/delete/{id}(id=${book.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Button to go back to index page -->
+    <a th:href="@{/}" class="index-btn">Home</a>
+</body>
+</html>

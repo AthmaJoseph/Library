@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 24px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .add-book {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .add-book:hover {
+            background: #0056b3;
+        }
+
+        .dashboard {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .dashboard:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Book Management</h1>
+        <a th:href="@{/add}" class="add-book">➕ Add Book</a>
+        <a th:href="@{/list}" class="dashboard">📚 Dashboard</a>
+    </div>
+</body>
+</html>
